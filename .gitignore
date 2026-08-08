@@ -1,13 +1,26 @@
+# Environments and secrets
 .env
+.env.*
+!.env.example
+credentials.json
+token.json
+client_secret*.json
+credentials/
+
+# Python caching
 __pycache__/
 *.pyc
+
+# Local databases and vector stores
 data/alphavest.db
 data/chroma/
 data/uploads/
 data/generated_reports/
-credentials/
-token.json
+*.db
+
+# Virtual environments
 .venv/
+
+# Editor config
 .idea/
 .vscode/
-*.db

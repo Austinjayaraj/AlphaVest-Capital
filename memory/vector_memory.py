@@ -3,7 +3,7 @@ import chromadb
 from chromadb.config import Settings
 from typing import List, Dict, Any
 from langchain_core.documents import Document
-from config.settings import CHROMA_DIR, GOOGLE_API_KEY, OPENAI_API_KEY
+from config.settings import CHROMA_DIR, get_setting
 
 class VectorMemoryManager:
     """
@@ -36,7 +36,10 @@ class VectorMemoryManager:
         """
         from chromadb.api.types import Documents, Embeddings, EmbeddingFunction
 
-        if OPENAI_API_KEY:
+        openai_key = get_setting("OPENAI_API_KEY")
+        google_key = get_setting("GOOGLE_API_KEY")
+
+        if openai_key:
             class LangChainOpenAIEmbeddingFunction(EmbeddingFunction):
                 def __init__(self, api_key: str):
                     from langchain_openai import OpenAIEmbeddings
@@ -46,9 +49,9 @@ class VectorMemoryManager:
                     )
                 def __call__(self, input: Documents) -> Embeddings:
                     return self.embedder.embed_documents(input)
-            return LangChainOpenAIEmbeddingFunction(OPENAI_API_KEY)
+            return LangChainOpenAIEmbeddingFunction(openai_key)
             
-        elif GOOGLE_API_KEY:
+        elif google_key:
             class LangChainGoogleEmbeddingFunction(EmbeddingFunction):
                 def __init__(self, api_key: str):
                     from langchain_google_genai import GoogleGenerativeAIEmbeddings
@@ -58,7 +61,7 @@ class VectorMemoryManager:
                     )
                 def __call__(self, input: Documents) -> Embeddings:
                     return self.embedder.embed_documents(input)
-            return LangChainGoogleEmbeddingFunction(GOOGLE_API_KEY)
+            return LangChainGoogleEmbeddingFunction(google_key)
         else:
             # Fall back to Chroma's default sentence-transformers model
             # Note: sentence-transformers is downloaded locally.

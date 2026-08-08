@@ -1,13 +1,13 @@
-import os
 from typing import List
 from models.schemas import Source
+from config.settings import get_setting
 
 def search_web(query: str, max_results: int = 5) -> List[Source]:
     """
     Searches the web for the given query. Uses Tavily if API key is present,
     otherwise falls back to DuckDuckGo search.
     """
-    tavily_key = os.getenv("TAVILY_API_KEY")
+    tavily_key = get_setting("TAVILY_API_KEY")
     sources = []
     
     if tavily_key:
