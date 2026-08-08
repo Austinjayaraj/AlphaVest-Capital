@@ -1,0 +1,13 @@
+.env
+__pycache__/
+*.pyc
+data/alphavest.db
+data/chroma/
+data/uploads/
+data/generated_reports/
+credentials/
+token.json
+.venv/
+.idea/
+.vscode/
+*.db
